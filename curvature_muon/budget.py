@@ -167,6 +167,8 @@ class Trial:
         c = self.config
         if self.mode in SCHEDULED_PROBES:
             return self.step > 0 and self.step % 25 == 0
+        if self.mode == "independent" and self.step >= c.get("probe_stop", math.inf):
+            return False
         return (self.mode in PERIODIC_PROBES and self.step >= c["probe_start"]
                 and (self.step-c["probe_start"]) % c["probe_every"] == 0)
 
@@ -225,6 +227,9 @@ class Trial:
                 if self.step > decay_start and self.mode in SCHEDULED_PROBES:
                     rate = min(rate, self.schedule["latest"])
                 self.set_muon_lr(rate)
+            elif self.mode == "independent" and self.step == c.get("probe_stop"):
+                self.set_muon_lr(c["lr"])
+                record["decision"] = "reset_to_base"
             elif due:
                 t = now(self.device)
                 if self.mode in PRODUCTION_PROBES:
@@ -235,7 +240,10 @@ class Trial:
                         calibration = self.batches.get("train", self.calibration_generator)
                         measurement = independent_probe(direction, lambda: self.model(*calibration)[1],
                                                         rng_state(), c["relative_distance"])
-                    rate, decision = select_lr(measurement, c["lr"], c["lr_min"], c["lr_max"], c["safety"])
+                    upper = c["lr_max"]
+                    if self.mode == "independent" and self.step >= c.get("late_cap_start", math.inf):
+                        upper = min(upper, c["lr"])
+                    rate, decision = select_lr(measurement, c["lr"], c["lr_min"], upper, c["safety"])
                 elif self.mode in ("guarded", "guarded_base"):
                     calibration = self.batches.get("train", self.calibration_generator)
                     check = self.batches.get("train", self.calibration_generator)

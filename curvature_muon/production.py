@@ -283,7 +283,7 @@ def finish(result, out, clock, ledger, device):
 
 
 def run_trajectory(name, config, batches, costs, caps, seed, out, device, mechanism=None, isolation_step=None,
-                   lr=None):
+                   lr=None, save_isolation_state=False):
     """One live trajectory saved at the latest completed update at or below each cap."""
     out = prepare_folder(out)
     if out is None:
@@ -306,6 +306,8 @@ def run_trajectory(name, config, batches, costs, caps, seed, out, device, mechan
                                  stats=copy.deepcopy(trial.stats))
                 save_weights(trial, out / f"weights_update{trial.step}.pt")
                 isolation["weights"] = f"weights_update{trial.step}.pt"
+                if save_isolation_state:
+                    torch.save(trial.state_dict(), out / f"state_update{trial.step}.pt")
             cost = step_cost(trial, costs)
             if spent + cost > cap:
                 break
@@ -342,7 +344,8 @@ def run_search(name, config, batches, costs, grid, slot_percent, seed, label, ca
     events = out / "events.jsonl"
     mode = METHOD_MODES[name]
     slot = cap*slot_percent//100
-    spent, trials, candidates = 0, [], []
+    spent, summaries, candidates = 0, [], []
+    winner = chosen = None
     for index, rate in enumerate(grid):
         trial = Trial(config, batches, mode, seed, tuple(rate) if isinstance(rate, list) else rate, index)
         used = 0
@@ -360,19 +363,19 @@ def run_search(name, config, batches, costs, grid, slot_percent, seed, label, ca
             used += costs.tuning_validation
             append_json(events, dict(event="tuning", trial_id=index, step=trial.step, tuning=tuning))
         spent += used
-        trials.append(trial)
-        candidates.append(dict(id=index, rate=rate, steps=trial.step, flops=used, slot_flops=slot,
-                               tuning=tuning, failed=trial.failed))
-    viable = [c for c in candidates if c["tuning"] and math.isfinite(c["tuning"]["loss"])]
-    if not viable:
+        candidate = dict(id=index, rate=rate, steps=trial.step, flops=used, slot_flops=slot,
+                         tuning=tuning, failed=trial.failed)
+        summaries.append(trial_summary(trial))
+        candidates.append(candidate)
+        # Keep only the current best state for continuation. Strict comparison
+        # preserves the original first-candidate tie break.
+        if tuning and math.isfinite(tuning["loss"]) and (chosen is None or tuning["loss"] < chosen["tuning"]["loss"]):
+            winner, chosen = trial, candidate
+        del trial
+    if winner is None:
         result = dict(kind="search", arm=tag or name, seed=seed, cap=label, cap_flops=cap, candidates=candidates,
                       failed="no viable candidate", points=[])
         return finish(result, out, clock, ledger, device)
-    chosen = min(viable, key=lambda c: c["tuning"]["loss"])
-    winner = trials[chosen["id"]]
-    for trial in trials:
-        if trial is not winner:
-            trial.model.cpu()
     continued_from = winner.step
     append_json(events, dict(event="selection", trial_id=winner.trial_id, continued_from_step=continued_from,
                              flops=spent))
@@ -384,14 +387,15 @@ def run_search(name, config, batches, costs, grid, slot_percent, seed, label, ca
         if charge is None:
             break
         spent += charge
-    chars = sum(t.step for t in trials)*config["batch_size"]*config["block_size"]
+    summaries[winner.trial_id] = trial_summary(winner)
+    chars = sum(t["steps"] for t in summaries)*config["batch_size"]*config["block_size"]
     point = cap_point(winner, label, cap, spent, out, batches, clock, ledger, costs, chars)
     print(f"  {name} seed={seed} {label}: winner={chosen['rate']} steps={winner.step} flops={spent:.4e} "
           f"reporting={point['reporting']['loss'] if point['reporting'] else float('nan'):.4f}", flush=True)
     result = dict(kind="search", arm=tag or name, mode=mode, seed=seed, cap=label, cap_flops=cap, slot_flops=slot,
                   candidates=candidates, selected=chosen, continued_from_step=continued_from,
                   winner_on_grid_edge=grid_edge(name, grid, chosen["id"]), points=[point],
-                  trials=[trial_summary(t) for t in trials])
+                  trials=summaries)
     return finish(result, out, clock, ledger, device)
 
 
@@ -700,29 +704,37 @@ def verify_paths(device, out):
     return report
 
 
-def preflight(protocol, device, root):
+def preflight(protocol, device, root, check_mechanism=False):
     """Plan step 3: time probe arms and short searches on the production model, seed 0."""
     config, batches, costs, caps = setup(protocol, device)
     seed = protocol["preflight_seed"]
-    timing = {}
+    timing, peaks = {}, {}
     short = [("short", 160*costs.muon_update)]
-    for arm in ("fixed_muon", "same_batch_muon", "independent_muon"):
-        result = run_trajectory(arm, config, batches, costs, short, seed, root / arm, device)
+    for arm in protocol["single_arms"] + protocol["search_arms"]:
+        if arm in protocol["single_arms"]:
+            mechanism = protocol["mechanism"] if check_mechanism and arm == protocol["mechanism"]["arm"] else None
+            result = run_trajectory(arm, config, batches, costs, short, seed, root / arm, device, mechanism)
+        else:
+            result = run_search(arm, config, batches, costs, protocol["search_grids"][arm], protocol["slot_percent"],
+                                seed, "short", 200*costs.muon_update, root / arm, device)
         result = result or json.loads((root / arm / "result.json").read_text())
-        timing[arm] = result["work_seconds"]/result["points"][0]["flops"]
-    for arm in protocol["search_arms"]:
-        result = run_search(arm, config, batches, costs, protocol["search_grids"][arm], protocol["slot_percent"],
-                            seed, "short", 200*costs.muon_update, root / arm, device)
-        result = result or json.loads((root / arm / "result.json").read_text())
-        timing[arm] = result["work_seconds"]/result["points"][0]["flops"]
+        used = (result["points"][0]["flops"] if result["points"]
+                else sum(candidate["flops"] for candidate in result["candidates"]))
+        if used == 0:
+            raise RuntimeError(f"{arm} pilot completed no chargeable work; inspect {root / arm}")
+        seconds = result["elapsed_seconds"] if check_mechanism else result["work_seconds"]
+        timing[arm] = seconds/used
+        peaks[arm] = result["peak_cuda_allocated_bytes"]
     total_caps = sum(c for _, c in caps)
     high = caps[-1][1]
     per_seed = sum(timing[a]*high for a in protocol["single_arms"]) + sum(timing[a]*total_caps
                                                                            for a in protocol["search_arms"])
     plan = dict(seconds_per_flop=timing, projected_core_seconds_per_seed=per_seed,
                 projected_core_seconds_3_seeds_with_headroom=1.3*3*per_seed,
-                peak_cuda_allocated_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else None,
-                chosen_cap_set="caps" if 1.3*3*per_seed <= 6*3600 else "fallback_caps")
+                peak_cuda_allocated_bytes=max(peaks.values()) if device == "cuda" else None,
+                peak_bytes_by_arm=peaks)
+    if not check_mechanism:
+        plan["chosen_cap_set"] = "caps" if 1.3*3*per_seed <= 6*3600 else "fallback_caps"
     write_json(root / "plan.json", plan)
     print(json.dumps(clean(plan), indent=2), flush=True)
     return plan

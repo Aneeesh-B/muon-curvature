@@ -1,44 +1,44 @@
 # Final RTX 5090 experiments
 
-Use the NanoGPT production runner from GitHub revision `cb5d389` or a documented descendant. The two questions are whether the submitted six-method comparison reproduces at a larger model size and how often the original independent-batch rule needs to probe on the 9.72M model.
+## Launch on the GPU host
 
-## Larger-model comparison
-
-1. Start from `configs/wide.json`. Pilot 12 layers, width 1,024 and 16 heads through the first independent probe at update 100. Also exercise a five-candidate search, including winner continuation, to measure peak memory. Time ordinary updates, search and probes. Keep context 128, batch size 16, precision, optimizer settings, dataset and splits from the original comparison.
-2. Budget for all six methods, three caps and paired seeds 3, 4 and 5. Each seed needs three uninterrupted trajectories plus nine separate search campaigns. If runtime or memory is insufficient, pilot width 768 with 12 heads and 12 layers, then choose the size before looking at reporting losses. Record the actual parameter count and timing basis.
-3. Save the selected training config as `configs/final_large.json`. Copy `configs/production.json` to `configs/final_large_protocol.json`, point `training_config` at the new config, and set the three integer `caps` to 500, 1,000 and 2,000 times the new architecture's `costs.muon_update` from `curvature_muon.production.setup`. Keep the original six arms, primary grids, 8% candidate slots, mechanism anchors and validation partitions. Save the resolved configs with the results.
-
-| Production arm | Policy |
-|---|---|
-| `fixed_muon` | Constant matrix LR 0.02 |
-| `same_batch_muon` | Measure on the direction batch, starting at update 100 and every 50 thereafter |
-| `independent_muon` | Same timing and safeguards, using a separate training draw |
-| `muon_search` | Search constant matrix learning rates |
-| `adamw_search` | Search the LR for AdamW on all parameters |
-| `adago_search` | Search AdaGO's five matrix step-size and floor pairs |
-
-Use a fresh output root for the chosen model. After preparing the two configs above, run:
+Use a fresh checkout, an activated Python environment with CUDA-enabled PyTorch that supports the RTX 5090, and a persistent results volume. Allow about 75 GiB free for weights, optimizer states, pilot outputs and logs at width 1,024. Interrupted campaigns kept for inspection can use extra space. From the checkout:
 
 ```sh
-python -m curvature_muon.data
-python -m curvature_muon.production verify --device cpu
-python -m curvature_muon.production core --device cuda --protocol configs/final_large_protocol.json --seeds 3 4 5 --root runs/final_large
+python -m pip install -e .
+bash scripts/final_5090.sh --hours 8
 ```
 
-Each searched method runs a fresh search at each seed and cap. Charge all candidate updates and tuning evaluations and continue the winning state. Mark edge selections and failed trials. Save the fixed-Muon frozen-direction scans at 100, 500 and 1,000. Three seeds at three caps yield 54 planned method-by-seed-by-cap endpoints. Preserve failures in that accounting. Run the optional capped variant at the larger size only after the six original arms have priority.
+Set `--hours` to the GPU time available **from launch**. It controls model-size selection. The queue keeps running until completion or an external job deadline. To use a separate volume, append `--root /path/to/final_5090`. Run one launcher per output root in a persistent terminal session or batch job. Repeating the command with the same checkout and output root skips finished training campaigns and preserves the chosen size. An interrupted campaign restarts from its beginning. The script prepares the checksum-verified data and verifies all six production paths on CUDA before starting.
 
 ## Original 9.72M model
 
-Use the published RTX 5090 six-arm results for seeds 3–7 as the baseline. Check one existing seed's fixed and independent curves for matching update counts, charged FLOPs and comparable losses under the original settings. The new runs target the independent policy:
+The short block runs first so the cadence question has evidence even if the larger comparison is interrupted. Use the published RTX 5090 six-arm results at seeds 3–7 as the historical baseline. Rerun fixed Muon at seed 3 and the original independent rule at every seed for a contemporary comparison. All rows below use the same initialized model, ordinary training stream and three original FLOP caps.
 
-| Arm | Single policy change |
+| Output folder | Matrix LR policy |
 |---|---|
-| Every 100 | First probe at 100, then at 200, 300 and so on |
-| Early stop | Use the original rule through update 499. Before the update at 500, switch to 0.02 and stop probing |
-| Late cap | Use the original rule through update 499. From 500 onward, continue probing every 50, with a valid LR capped at 0.02 and invalid probes reset to 0.02 |
+| `every50` | Original independent probe every 50 updates starting at 100. |
+| `every100` | First probe at 100, then every 100. |
+| `early_stop` | Same as every50 through update 499. Reset to 0.02 before zero-based update 500 and stop probing. |
+| `late_cap` | Same as every50 through update 499. From 500 onward, probe every 50 and cap valid proposals at 0.02. Invalid probes use 0.02. |
 
-Keep the original three FLOP caps, seeds, initialization and ordinary training streams. Save validation loss and optimizer state just before update 500 for the branch comparison. The two late variants must agree with the original trajectory through that point. Every-100 uses the existing cadence setting. Early-stop and late-cap require runner changes in the reviewed revision. Verify applied rates and probe charges, including at update 500, before launching those arms. Use a distinct output directory for every policy.
+The launcher records pre-500 reporting loss, model and optimizer state, RNG streams and spent FLOPs for the three matching branches and checks their agreement. The per-update event logs contain actual LRs and charges. See `small/seed3/archive_comparison.json` for the rerun alongside the published steps, FLOPs and losses. Software or hardware differences can affect loss. Use the contemporaneous every50 control for paired policy differences. Each arm's `result.json` includes any numerical failure.
 
-## Reporting
+## Larger-model comparison
 
-Retain the revision, configs, per-seed reporting losses, actual FLOPs, update counts, LR traces, search selections, probe validity and clipping counts, wall times and failures. Report within-seed loss differences at the same compute cap. Use matched updates as a secondary check for the probe-policy comparison. Freeze comparisons before scoring reserved test data. If the deadline interrupts the larger-model queue, list completed cells and scope conclusions to those comparisons.
+The launcher pilots a 12-layer NanoGPT with width 1,024 and 16 heads. It exercises the first independent probe, the fixed-arm frozen-direction measurement, and five-candidate searches with winner continuation on seed 0. It estimates the time for three production seeds using each method's measured throughput and a 30% buffer. It pilots width 768 with 12 heads if the first width exceeds CUDA memory or its estimated runtime exceeds the remaining allocation. If the smaller width also projects over time, it runs one complete paired seed at a time until the job ends. Selection uses memory and timing. The resolved training config, model-specific protocol, parameter count, pilot timings, and frozen size are under `width*/` and `selected_size.json`.
+
+| Original arm | Larger-model run |
+|---|---|
+| `fixed_muon` | Constant matrix LR 0.02 |
+| `same_batch_muon` | Probe on the direction batch every 50 updates starting at 100 |
+| `independent_muon` | Same policy on a separate training draw |
+| `muon_search` | Five constant matrix learning rates |
+| `adamw_search` | Five constant AdamW rates on all parameters |
+| `adago_search` | Five AdaGO matrix step-size and floor pairs |
+
+Use the same Tiny Shakespeare splits, context 128, batch 16, FP32 and original primary grids. The three new integer caps equal 500, 1,000 and 2,000 ordinary Muon updates **at the selected architecture**. Each search has five slots of 8% each, including tuning evaluations. Continue the winning optimizer state. Record grid-edge selections and numerical failures. Fixed Muon has frozen-direction scans at updates 100, 500 and 1,000. Each seed runs three continuous trajectories and nine search campaigns, producing 18 endpoints. Seeds 3, 4 and 5 give 54 planned endpoints.
+
+## Collecting results
+
+Keep the entire output directory. After the larger block completes, `width*/core/endpoints.json` indexes eligible endpoints and numerical failures. If the job ends early, use completed campaign `result.json` files and list the missing cells. Compare paired reporting-validation losses at the same compute cap. Use matched updates as a secondary check on the small model. Keep device and model size explicit when combining results with the paper. Reserved test data stays sealed during this queue. A larger-model late-cap extension is optional after the six-arm comparison.

@@ -2,6 +2,10 @@
 
 Test whether occasional directional-curvature probes choose useful Muon learning rates and earn back their compute compared with learning-rate search. The method keeps Muon’s update direction and layer scaling, and uses a finite-difference estimate of slope divided by curvature to choose one shared scalar for the matrix updates.
 
+## Final 5090 run
+
+For the final Tiny Shakespeare cadence ablation and larger six-optimizer comparison, use the [launch command and results guide](docs/final-5090-experiments.md).
+
 ## Models and data
 
 | Role | Model | Data |
