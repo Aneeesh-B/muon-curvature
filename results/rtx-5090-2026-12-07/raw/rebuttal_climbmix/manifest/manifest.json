@@ -1,0 +1,443 @@
+{
+  "protocol": {
+    "training_config": "configs/wide.json",
+    "caps": {
+      "low": 112886939648000,
+      "middle": 225773879296000,
+      "high": 451547758592000
+    },
+    "slot_percent": 8,
+    "preflight_seed": 0,
+    "seeds": [
+      3,
+      4,
+      5
+    ],
+    "extra_seeds": [
+      6,
+      7
+    ],
+    "single_arms": [
+      "fixed_muon",
+      "same_batch_muon",
+      "independent_muon"
+    ],
+    "search_arms": [
+      "muon_search",
+      "adamw_search",
+      "adago_search"
+    ],
+    "search_grids": {
+      "muon_search": [
+        0.003,
+        0.01,
+        0.02,
+        0.04,
+        0.08
+      ],
+      "adamw_search": [
+        0.0003,
+        0.001,
+        0.003,
+        0.006,
+        0.01
+      ],
+      "adago_search": [
+        [
+          0.02,
+          0.0001
+        ],
+        [
+          0.05,
+          0.0005
+        ],
+        [
+          0.1,
+          0.0005
+        ],
+        [
+          0.3,
+          0.0005
+        ],
+        [
+          0.3,
+          0.003
+        ]
+      ]
+    },
+    "mechanism": {
+      "arm": "fixed_muon",
+      "anchors": [
+        100,
+        500,
+        1000
+      ],
+      "fresh_batches": 8,
+      "grid": [
+        0.0,
+        0.001,
+        0.003,
+        0.005,
+        0.01,
+        0.02,
+        0.04,
+        0.08,
+        0.16,
+        0.2
+      ]
+    },
+    "isolation_step": 1000,
+    "isolation_arms": [
+      "fixed_muon",
+      "same_batch_muon",
+      "independent_muon"
+    ],
+    "ablations": {
+      "backtracking_arms": [
+        "guarded_muon",
+        "guarded_base_muon"
+      ],
+      "scheduled_horizons": [
+        500,
+        1000,
+        2000
+      ],
+      "scheduled_arms": [
+        "scheduled_fixed_muon",
+        "scheduled_same_batch_muon",
+        "scheduled_heldout_muon"
+      ],
+      "scheduled_search_peaks": [
+        0.003,
+        0.01,
+        0.02,
+        0.04,
+        0.08
+      ],
+      "replay_development_seeds": [
+        10,
+        11
+      ],
+      "replay_source_arm": "scheduled_heldout_muon"
+    },
+    "followup_note": "Added after production: every AdamW search and most high-cap AdaGO searches won on a grid edge. Same protocol, grids shifted past that edge. Reported separately as a follow-up.",
+    "followup_grids": {
+      "adamw_search": [
+        3e-05,
+        5e-05,
+        0.0001,
+        0.0002,
+        0.0003
+      ],
+      "adago_search": [
+        [
+          0.3,
+          0.003
+        ],
+        [
+          0.5,
+          0.003
+        ],
+        [
+          1.0,
+          0.003
+        ],
+        [
+          0.5,
+          0.01
+        ],
+        [
+          1.0,
+          0.01
+        ]
+      ]
+    },
+    "dataset": "/home/jeffrey/cs182_team/muon-curvature/runs/data_climbmix_bytes"
+  },
+  "training_config": {
+    "n_layer": 4,
+    "n_head": 7,
+    "n_embd": 448,
+    "block_size": 128,
+    "batch_size": 16,
+    "steps": 2000,
+    "dropout": 0.0,
+    "eval_every": 100,
+    "eval_batches": 32,
+    "lr": 0.02,
+    "adam_lr": 0.001,
+    "weight_decay": 0.0,
+    "momentum": 0.95,
+    "probe_every": 50,
+    "probe_start": 100,
+    "relative_distance": 0.001,
+    "lr_min": 1e-05,
+    "lr_max": 0.2,
+    "safety": 1.0,
+    "threads": 4
+  },
+  "costs": {
+    "forward": 41689546752,
+    "adamw_update": 125068640256,
+    "newton_schulz": 100705239040,
+    "muon_update": 225773879296,
+    "probe_pass": 124718153728,
+    "tuning_validation": 565414477824,
+    "reporting_validation": 565414477824,
+    "test_evaluation": 1133434552320,
+    "windows": {
+      "tuning": 217,
+      "reporting": 217,
+      "test": 435
+    }
+  },
+  "device": "cuda",
+  "python": "3.12.3",
+  "torch": "2.9.1+cu128",
+  "torch_cuda": "12.8",
+  "hardware": "NVIDIA GeForce RTX 5090",
+  "cuda_capability": [
+    12,
+    0
+  ],
+  "tf32": {
+    "matmul": false,
+    "cudnn": false
+  },
+  "deterministic": true,
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "revision": "87eab8f5a84e2aed786a76869679a8ba4c65301e",
+  "git_status": "",
+  "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nvidia_smi": "Mon Dec  7 07:50:11 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.01              KMD Version: 610.88        CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 5090        On  |   00000000:02:00.0  On |                  N/A |\n| 62%   78C    P1            572W /  575W |   18335MiB /  32607MiB |     96%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+  "free_disk_bytes": 19968413696,
+  "data": {
+    "source": "shard_00000.parquet (ClimbMix, first 10000000 UTF-8 bytes of documents joined by blank lines)",
+    "sha256": "f12ee612f6ada6a39e7d4d3a13d67ad8863e733d487862ac569001244840ba4d",
+    "vocab": [
+      10,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      194,
+      195,
+      196,
+      197,
+      198,
+      201,
+      202,
+      203,
+      204,
+      206,
+      207,
+      208,
+      209,
+      216,
+      217,
+      218,
+      219,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      235,
+      236,
+      239,
+      240
+    ],
+    "vocab_size": 191,
+    "split_sizes": [
+      9888460,
+      55770,
+      55770
+    ],
+    "documents": 3375
+  },
+  "source_sha256": {
+    "curvature_muon/__init__.py": "6af2e2d263cc08f722d91419e26a7e9ab84b5f83a6ed4d29c2f9945864113eb3",
+    "curvature_muon/audit.py": "3a90debc8ab2fcd23dbb155e95dd0efdd0bf3fa8048a67f3ed4eec32081a4a3a",
+    "curvature_muon/benchmark_curvature.py": "3f162ac95f67c1e714ffde3362e8f9f2a2e26c20750ee1f26dfe06f3ce757eda",
+    "curvature_muon/budget.py": "c91219bb534c62022bbbdc7f2ff78b149a8122df3096163c6f5f39b2b1ce20dd",
+    "curvature_muon/data.py": "7841fa21388a451c9a76e4b00a6175df029d09c6ec86830b888fb08b823e8a46",
+    "curvature_muon/diagnostics.py": "4f1b48f18e3d8c65c5051d785c7a2ba678f3cad33a71f8ac796e52c34c6bfe55",
+    "curvature_muon/final_queue.py": "a5adaf7737c0149e48c46b745ad0b2d91701e2d75f660a11875cb39ddff1104d",
+    "curvature_muon/optimizer.py": "e5562383b60d45a7bbbbe9431bdd790b64291fd173ce249e9f474f5e6627a6c8",
+    "curvature_muon/production.py": "95f7b4ce7279ba5aa917b192058031ead614d470a5c7954f1a1c39cc220f932c",
+    "curvature_muon/production_report.py": "e23d4dfd021cde5bef7aa7d1c9d91b1a7ae8101f864733e570c66340b27d970c",
+    "curvature_muon/report.py": "c4250798b39794aee6937be9f5d963e3218b4017cc8cd19b58a301fb51150b80",
+    "curvature_muon/suite.py": "37ee8125f2dbbb0d6cc5bfb11d3d4f2f92ab4411764991a1781c68bdeab0099d",
+    "curvature_muon/train.py": "56d5260d1e1f01fa2433f90fe643c282dc941c7bbfb4680063936a0b8fc7a391",
+    "third_party/nanogpt/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "third_party/nanogpt/model.py": "7c01703240dbec5d554527dc666e35b3df8391d0b117fddc07afcf325a21d11c"
+  },
+  "started": "2026-12-07T07:50:11-0800",
+  "seeds": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "kind": "trajectory",
+  "arm": "fixed_muon",
+  "mode": "fixed",
+  "seed": 3,
+  "points": [
+    {
+      "cap": "low",
+      "cap_flops": 2751335497728000,
+      "flops": 2751335497728000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 500,
+      "training_characters": 1024000,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 1.7373846439721947,
+        "accuracy": 0.48491503456221197,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_low.pt",
+      "work_seconds": 106.28363581502344,
+      "elapsed_seconds": 114.79956258399761
+    },
+    {
+      "cap": "middle",
+      "cap_flops": 5502670995456000,
+      "flops": 5502670995456000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 1000,
+      "training_characters": 2048000,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 1.6950898813212523,
+        "accuracy": 0.49143145161290325,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_middle.pt",
+      "work_seconds": 217.1106325020919,
+      "elapsed_seconds": 230.79980151899872
+    },
+    {
+      "cap": "high",
+      "cap_flops": 11005341990912000,
+      "flops": 11005341990912000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 2000,
+      "training_characters": 4096000,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 2.0657765706013973,
+        "accuracy": 0.39256912442396313,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_high.pt",
+      "work_seconds": 434.0270942220304,
+      "elapsed_seconds": 448.64398244199765
+    }
+  ],
+  "isolation": {
+    "step": 1000,
+    "flops": 5502670995456000,
+    "lr": 0.02,
+    "reporting": {
+      "loss": 1.6950898813212523,
+      "accuracy": 0.49143145161290325,
+      "tokens": 27776
+    },
+    "stats": {
+      "train_seconds": 216.81145734398524,
+      "probe_seconds": 0.0,
+      "evaluation_seconds": 0.0,
+      "snapshot_seconds": 0.0,
+      "probes": 0,
+      "fallbacks": 0,
+      "clamps": 0,
+      "probe_passes": 0,
+      "guard_forwards": 0
+    },
+    "weights": "weights_update1000.pt"
+  },
+  "trial": {
+    "id": 0,
+    "mode": "fixed",
+    "initial_lr": 0.02,
+    "final_lr": 0.02,
+    "steps": 2000,
+    "failed": null,
+    "invalid_rate": null,
+    "clamp_rate": null,
+    "train_seconds": 433.4265367490043,
+    "probe_seconds": 0.0,
+    "evaluation_seconds": 0.0,
+    "snapshot_seconds": 0.0,
+    "probes": 0,
+    "fallbacks": 0,
+    "clamps": 0,
+    "probe_passes": 0,
+    "guard_forwards": 0
+  },
+  "mechanism": [
+    {
+      "seed": 3,
+      "step": 100,
+      "base_fresh_loss": 2.1521358489990234,
+      "fixed_rate": 0.02,
+      "grid": [
+        {
+          "rate": 0.0,
+          "fresh_loss": 2.1521358489990234,
+          "delta": 0.0
+        },
+        {
+          "rate": 0.001,
+          "fresh_loss": 2.1502040326595306,
+          "delta": -0.0019318163394927979
+        },
+        {
+          "rate": 0.003,
+          "fresh_loss": 2.1467832922935486,
+          "delta": -0.0053525567054748535
+        },
+        {
+          "rate": 0.005,
+          "fresh_loss": 2.143955111503601,
+          "delta": -0.008180737495422363
+        },
+        {
+          "rate": 0.01,
+          "fresh_loss": 2.1394736766815186,
+          "delta": -0.012662172317504883
+        },
+        {
+          "rate": 0.02,
+          "fresh_loss": 2.1413110196590424,
+          "delta": -0.010824829339981079
+        },
+        {
+          "rate": 0.04,
+          "fresh_loss": 2.1834211945533752,
+          "delta": 0.03128534555435181
+        },
+        {
+          "rate": 0.08,
+          "fresh_loss": 2.3825698494911194,
+          "delta": 0.23043400049209595
+        },
+        {
+          "rate": 0.16,
+          "fresh_loss": 3.035426825284958,
+          "delta": 0.8832909762859344
+        },
+        {
+          "rate": 0.2,
+          "fresh_loss": 3.4133996069431305,
+          "delta": 1.261263757944107
+        }
+      ],
+      "best_grid_rate": 0.01,
+      "best_grid_loss": 2.1394736766815186,
+      "proposals": {
+        "same_batch": {
+          "rate": 0.04355574780444256,
+          "decision": "accepted",
+          "measurement": {
+            "s": 8.90062138521802,
+            "q": 204.35009921492343,
+            "eta_raw": 0.04355574780444256,
+            "epsilon": 0.001503388867354758,
+            "gradient_difference_ratio": 0.08382137093137657,
+            "status": "ok"
+          },
+          "fresh_loss": 2.1955461502075195,
+          "delta": 0.043410301208496094,
+          "helps_vs_zero": false,
+          "helps_vs_fixed": false,
+          "regret": 0.05607247352600098
+        },
+        "independent": {
+          "rate": 0.01502783621232043,
+          "decision": "accepted",
+          "measurement": {
+            "s": 2.0537630360059573,
+            "q": 136.66392200376785,
+            "eta_raw": 0.01502783621232043,
+            "epsilon": 0.001503388867354758,
+            "gradient_difference_ratio": 0.05613385251805215,
+            "status": "ok"
+          },
+          "fresh_loss": 2.1386412978172302,
+          "delta": -0.013494551181793213,
+          "helps_vs_zero": true,
+          "helps_vs_fixed": true,
+          "regret": -0.0008323788642883301
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "step": 500,
+      "base_fresh_loss": 1.6134924292564392,
+      "fixed_rate": 0.02,
+      "grid": [
+        {
+          "rate": 0.0,
+          "fresh_loss": 1.6134924292564392,
+          "delta": 0.0
+        },
+        {
+          "rate": 0.001,
+          "fresh_loss": 1.6130800545215607,
+          "delta": -0.00041237473487854004
+        },
+        {
+          "rate": 0.003,
+          "fresh_loss": 1.6123106181621552,
+          "delta": -0.0011818110942840576
+        },
+        {
+          "rate": 0.005,
+          "fresh_loss": 1.6116186678409576,
+          "delta": -0.0018737614154815674
+        },
+        {
+          "rate": 0.01,
+          "fresh_loss": 1.6102571934461594,
+          "delta": -0.003235235810279846
+        },
+        {
+          "rate": 0.02,
+          "fresh_loss": 1.6089945435523987,
+          "delta": -0.004497885704040527
+        },
+        {
+          "rate": 0.04,
+          "fresh_loss": 1.6122188568115234,
+          "delta": -0.0012735724449157715
+        },
+        {
+          "rate": 0.08,
+          "fresh_loss": 1.639883428812027,
+          "delta": 0.02639099955558777
+        },
+        {
+          "rate": 0.16,
+          "fresh_loss": 1.7709447294473648,
+          "delta": 0.1574523001909256
+        },
+        {
+          "rate": 0.2,
+          "fresh_loss": 1.8701980412006378,
+          "delta": 0.2567056119441986
+        }
+      ],
+      "best_grid_rate": 0.02,
+      "best_grid_loss": 1.6089945435523987,
+      "proposals": {
+        "same_batch": {
+          "rate": 0.02,
+          "decision": "fallback",
+          "measurement": {
+            "s": 21.449101727269028,
+            "q": -317.0447248426692,
+            "eta_raw": null,
+            "epsilon": 0.0021002926708102603,
+            "gradient_difference_ratio": 0.3136394538165972,
+            "status": "nonpositive_curvature"
+          },
+          "fresh_loss": 1.6089945435523987,
+          "delta": -0.004497885704040527,
+          "helps_vs_zero": true,
+          "helps_vs_fixed": false,
+          "regret": 0.0
+        },
+        "independent": {
+          "rate": 0.012773228934713412,
+          "decision": "accepted",
+          "measurement": {
+            "s": 0.3002232633314447,
+            "q": 23.50410102769999,
+            "eta_raw": 0.012773228934713412,
+            "epsilon": 0.0021002926708102603,
+            "gradient_difference_ratio": 0.07600758191859107,
+            "status": "ok"
+          },
+          "fresh_loss": 1.6097059547901154,
+          "delta": -0.0037864744663238525,
+          "helps_vs_zero": true,
+          "helps_vs_fixed": false,
+          "regret": 0.0007114112377166748
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "step": 1000,
+      "base_fresh_loss": 1.5865025073289871,
+      "fixed_rate": 0.02,
+      "grid": [
+        {
+          "rate": 0.0,
+          "fresh_loss": 1.5865025073289871,
+          "delta": 0.0
+        },
+        {
+          "rate": 0.001,
+          "fresh_loss": 1.5863768011331558,
+          "delta": -0.00012570619583129883
+        },
+        {
+          "rate": 0.003,
+          "fresh_loss": 1.5861676931381226,
+          "delta": -0.000334814190864563
+        },
+        {
+          "rate": 0.005,
+          "fresh_loss": 1.5860192477703094,
+          "delta": -0.00048325955867767334
+        },
+        {
+          "rate": 0.01,
+          "fresh_loss": 1.5858893692493439,
+          "delta": -0.0006131380796432495
+        },
+        {
+          "rate": 0.02,
+          "fresh_loss": 1.5869694203138351,
+          "delta": 0.00046691298484802246
+        },
+        {
+          "rate": 0.04,
+          "fresh_loss": 1.5923809111118317,
+          "delta": 0.0058784037828445435
+        },
+        {
+          "rate": 0.08,
+          "fresh_loss": 1.6193262040615082,
+          "delta": 0.03282369673252106
+        },
+        {
+          "rate": 0.16,
+          "fresh_loss": 1.732574239373207,
+          "delta": 0.14607173204421997
+        },
+        {
+          "rate": 0.2,
+          "fresh_loss": 1.819392815232277,
+          "delta": 0.2328903079032898
+        }
+      ],
+      "best_grid_rate": 0.01,
+      "best_grid_loss": 1.5858893692493439,
+      "proposals": {
+        "same_batch": {
+          "rate": 0.02,
+          "decision": "fallback",
+          "measurement": {
+            "s": 25.781748851024634,
+            "q": -3534.88082356593,
+            "eta_raw": null,
+            "epsilon": 0.0031085963557474948,
+            "gradient_difference_ratio": 0.975820751822363,
+            "status": "nonpositive_curvature"
+          },
+          "fresh_loss": 1.5869694203138351,
+          "delta": 0.00046691298484802246,
+          "helps_vs_zero": false,
+          "helps_vs_fixed": false,
+          "regret": 0.001080051064491272
+        },
+        "independent": {
+          "rate": 0.02,
+          "decision": "fallback",
+          "measurement": {
+            "s": -0.04721204366394678,
+            "q": 26.06347580779636,
+            "eta_raw": null,
+            "epsilon": 0.0031085963557474948,
+            "gradient_difference_ratio": 0.4122291742404519,
+            "status": "non_descent"
+          },
+          "fresh_loss": 1.5869694203138351,
+          "delta": 0.00046691298484802246,
+          "helps_vs_zero": false,
+          "helps_vs_fixed": false,
+          "regret": 0.001080051064491272
+        }
+      }
+    }
+  ],
+  "probe_over_train": 0.0,
+  "elapsed_seconds": 448.644483672997,
+  "work_seconds": 434.0270942220304,
+  "off_budget_seconds": 12.867424456992012,
+  "reporting_flops": 34266080608256,
+  "peak_cuda_allocated_bytes": 7342843904
+}

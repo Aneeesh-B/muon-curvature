@@ -6,6 +6,8 @@ Test whether occasional directional-curvature probes choose useful Muon learning
 
 For the final Tiny Shakespeare cadence ablation and larger six-optimizer comparison, use the [launch command and results guide](docs/final-5090-experiments.md).
 
+The [2026-12-07 RTX 5090 evidence](results/rtx-5090-2026-12-07/README.md) backs the revised paper: twelve-seed replication, a second dataset (ClimbMix), the 151M-parameter model, and the appendix cadence and ceiling results.
+
 ## Models and data
 
 | Role | Model | Data |

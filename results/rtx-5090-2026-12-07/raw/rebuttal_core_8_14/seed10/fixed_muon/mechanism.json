@@ -1,0 +1,290 @@
+[
+  {
+    "seed": 10,
+    "step": 100,
+    "base_fresh_loss": 2.0658677220344543,
+    "fixed_rate": 0.02,
+    "grid": [
+      {
+        "rate": 0.0,
+        "fresh_loss": 2.0658677220344543,
+        "delta": 0.0
+      },
+      {
+        "rate": 0.001,
+        "fresh_loss": 2.0652402341365814,
+        "delta": -0.0006274878978729248
+      },
+      {
+        "rate": 0.003,
+        "fresh_loss": 2.0640960037708282,
+        "delta": -0.0017717182636260986
+      },
+      {
+        "rate": 0.005,
+        "fresh_loss": 2.063099056482315,
+        "delta": -0.0027686655521392822
+      },
+      {
+        "rate": 0.01,
+        "fresh_loss": 2.061248481273651,
+        "delta": -0.004619240760803223
+      },
+      {
+        "rate": 0.02,
+        "fresh_loss": 2.0602785646915436,
+        "delta": -0.005589157342910767
+      },
+      {
+        "rate": 0.04,
+        "fresh_loss": 2.069063812494278,
+        "delta": 0.0031960904598236084
+      },
+      {
+        "rate": 0.08,
+        "fresh_loss": 2.1260789930820465,
+        "delta": 0.06021127104759216
+      },
+      {
+        "rate": 0.16,
+        "fresh_loss": 2.3557805120944977,
+        "delta": 0.28991279006004333
+      },
+      {
+        "rate": 0.2,
+        "fresh_loss": 2.5050500333309174,
+        "delta": 0.439182311296463
+      }
+    ],
+    "best_grid_rate": 0.02,
+    "best_grid_loss": 2.0602785646915436,
+    "proposals": {
+      "same_batch": {
+        "rate": 0.1080879025338212,
+        "decision": "accepted",
+        "measurement": {
+          "s": 6.52935705360348,
+          "q": 60.407843066067585,
+          "eta_raw": 0.1080879025338212,
+          "epsilon": 0.001079025152379758,
+          "gradient_difference_ratio": 0.02517165422624964,
+          "status": "ok"
+        },
+        "fresh_loss": 2.1924787759780884,
+        "delta": 0.12661105394363403,
+        "helps_vs_zero": false,
+        "helps_vs_fixed": false,
+        "regret": 0.1322002112865448
+      },
+      "independent": {
+        "rate": 0.011926292869716444,
+        "decision": "accepted",
+        "measurement": {
+          "s": 0.40249020469793567,
+          "q": 33.74814027248562,
+          "eta_raw": 0.011926292869716444,
+          "epsilon": 0.001079025152379758,
+          "gradient_difference_ratio": 0.014226193512048464,
+          "status": "ok"
+        },
+        "fresh_loss": 2.0607792735099792,
+        "delta": -0.005088448524475098,
+        "helps_vs_zero": true,
+        "helps_vs_fixed": false,
+        "regret": 0.0005007088184356689
+      }
+    }
+  },
+  {
+    "seed": 10,
+    "step": 500,
+    "base_fresh_loss": 1.556918516755104,
+    "fixed_rate": 0.02,
+    "grid": [
+      {
+        "rate": 0.0,
+        "fresh_loss": 1.556918516755104,
+        "delta": 0.0
+      },
+      {
+        "rate": 0.001,
+        "fresh_loss": 1.5567913949489594,
+        "delta": -0.00012712180614471436
+      },
+      {
+        "rate": 0.003,
+        "fresh_loss": 1.5565913766622543,
+        "delta": -0.00032714009284973145
+      },
+      {
+        "rate": 0.005,
+        "fresh_loss": 1.556463584303856,
+        "delta": -0.00045493245124816895
+      },
+      {
+        "rate": 0.01,
+        "fresh_loss": 1.556459128856659,
+        "delta": -0.0004593878984451294
+      },
+      {
+        "rate": 0.02,
+        "fresh_loss": 1.5577775239944458,
+        "delta": 0.0008590072393417358
+      },
+      {
+        "rate": 0.04,
+        "fresh_loss": 1.565684661269188,
+        "delta": 0.008766144514083862
+      },
+      {
+        "rate": 0.08,
+        "fresh_loss": 1.601548045873642,
+        "delta": 0.0446295291185379
+      },
+      {
+        "rate": 0.16,
+        "fresh_loss": 1.7404209971427917,
+        "delta": 0.18350248038768768
+      },
+      {
+        "rate": 0.2,
+        "fresh_loss": 1.8377625495195389,
+        "delta": 0.2808440327644348
+      }
+    ],
+    "best_grid_rate": 0.01,
+    "best_grid_loss": 1.556459128856659,
+    "proposals": {
+      "same_batch": {
+        "rate": 0.2,
+        "decision": "clamped",
+        "measurement": {
+          "s": 8.437292034016828,
+          "q": 31.90931143987755,
+          "eta_raw": 0.26441473204190225,
+          "epsilon": 0.002259917754484473,
+          "gradient_difference_ratio": 0.11363555229929706,
+          "status": "ok"
+        },
+        "fresh_loss": 1.8377625495195389,
+        "delta": 0.2808440327644348,
+        "helps_vs_zero": false,
+        "helps_vs_fixed": false,
+        "regret": 0.28130342066287994
+      },
+      "independent": {
+        "rate": 0.028186833366771934,
+        "decision": "accepted",
+        "measurement": {
+          "s": 0.4693694029070892,
+          "q": 16.65207995518949,
+          "eta_raw": 0.028186833366771934,
+          "epsilon": 0.002259917754484473,
+          "gradient_difference_ratio": 0.03494223602202938,
+          "status": "ok"
+        },
+        "fresh_loss": 1.560158520936966,
+        "delta": 0.0032400041818618774,
+        "helps_vs_zero": false,
+        "helps_vs_fixed": false,
+        "regret": 0.003699392080307007
+      }
+    }
+  },
+  {
+    "seed": 10,
+    "step": 1000,
+    "base_fresh_loss": 1.496364712715149,
+    "fixed_rate": 0.02,
+    "grid": [
+      {
+        "rate": 0.0,
+        "fresh_loss": 1.496364712715149,
+        "delta": 0.0
+      },
+      {
+        "rate": 0.001,
+        "fresh_loss": 1.4963117837905884,
+        "delta": -5.2928924560546875e-05
+      },
+      {
+        "rate": 0.003,
+        "fresh_loss": 1.496230959892273,
+        "delta": -0.00013375282287597656
+      },
+      {
+        "rate": 0.005,
+        "fresh_loss": 1.4961824864149094,
+        "delta": -0.000182226300239563
+      },
+      {
+        "rate": 0.01,
+        "fresh_loss": 1.4961989969015121,
+        "delta": -0.00016571581363677979
+      },
+      {
+        "rate": 0.02,
+        "fresh_loss": 1.496796876192093,
+        "delta": 0.0004321634769439697
+      },
+      {
+        "rate": 0.04,
+        "fresh_loss": 1.4998538345098495,
+        "delta": 0.0034891217947006226
+      },
+      {
+        "rate": 0.08,
+        "fresh_loss": 1.5143057107925415,
+        "delta": 0.017940998077392578
+      },
+      {
+        "rate": 0.16,
+        "fresh_loss": 1.579808548092842,
+        "delta": 0.08344383537769318
+      },
+      {
+        "rate": 0.2,
+        "fresh_loss": 1.6306085735559464,
+        "delta": 0.13424386084079742
+      }
+    ],
+    "best_grid_rate": 0.005,
+    "best_grid_loss": 1.4961824864149094,
+    "proposals": {
+      "same_batch": {
+        "rate": 0.02,
+        "decision": "fallback",
+        "measurement": {
+          "s": 7.530444921586683,
+          "q": -191.19178920294536,
+          "eta_raw": null,
+          "epsilon": 0.0032097924427940566,
+          "gradient_difference_ratio": 0.3307484674957475,
+          "status": "nonpositive_curvature"
+        },
+        "fresh_loss": 1.496796876192093,
+        "delta": 0.0004321634769439697,
+        "helps_vs_zero": false,
+        "helps_vs_fixed": false,
+        "regret": 0.0006143897771835327
+      },
+      "independent": {
+        "rate": 0.02,
+        "decision": "fallback",
+        "measurement": {
+          "s": -0.04251946084966286,
+          "q": 6.130081447737611,
+          "eta_raw": null,
+          "epsilon": 0.0032097924427940566,
+          "gradient_difference_ratio": 0.06402757057919192,
+          "status": "non_descent"
+        },
+        "fresh_loss": 1.496796876192093,
+        "delta": 0.0004321634769439697,
+        "helps_vs_zero": false,
+        "helps_vs_fixed": false,
+        "regret": 0.0006143897771835327
+      }
+    }
+  }
+]

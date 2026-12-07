@@ -1,0 +1,113 @@
+{
+  "kind": "trajectory",
+  "arm": "same_batch_muon",
+  "mode": "same_batch",
+  "seed": 5,
+  "points": [
+    {
+      "cap": "low",
+      "cap_flops": 2751335497728000,
+      "flops": 2749984491438080,
+      "unused_flops": 1351006289920,
+      "eligible": true,
+      "selected_trajectory_steps": 497,
+      "training_characters": 1017856,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 2.262397805666594,
+        "accuracy": 0.33392137096774194,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_low.pt",
+      "work_seconds": 107.30301009596587,
+      "elapsed_seconds": 108.9686938159939
+    },
+    {
+      "cap": "middle",
+      "cap_flops": 5502670995456000,
+      "flops": 5498255563554816,
+      "unused_flops": 4415431901184,
+      "eligible": true,
+      "selected_trajectory_steps": 993,
+      "training_characters": 2033664,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 2.2908307352373676,
+        "accuracy": 0.33046514976958524,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_middle.pt",
+      "work_seconds": 215.08386215495557,
+      "elapsed_seconds": 217.66589866700087
+    },
+    {
+      "cap": "high",
+      "cap_flops": 11005341990912000,
+      "flops": 11000300378783744,
+      "unused_flops": 5041612128256,
+      "eligible": true,
+      "selected_trajectory_steps": 1986,
+      "training_characters": 4067328,
+      "lr": 0.02,
+      "reporting": {
+        "loss": 2.3467015956404023,
+        "accuracy": 0.32276065668202764,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_high.pt",
+      "work_seconds": 434.92191740882845,
+      "elapsed_seconds": 439.4167478909949
+    }
+  ],
+  "isolation": {
+    "step": 1000,
+    "flops": 5536774260523008,
+    "lr": 0.02,
+    "reporting": {
+      "loss": 2.290767234591295,
+      "accuracy": 0.3321932603686636,
+      "tokens": 27776
+    },
+    "stats": {
+      "train_seconds": 212.05953618686908,
+      "probe_seconds": 4.252338334990782,
+      "evaluation_seconds": 0.0,
+      "snapshot_seconds": 0.0,
+      "probes": 18,
+      "fallbacks": 16,
+      "clamps": 0,
+      "probe_passes": 18,
+      "guard_forwards": 0
+    },
+    "weights": "weights_update1000.pt"
+  },
+  "trial": {
+    "id": 0,
+    "mode": "same_batch",
+    "initial_lr": 0.02,
+    "final_lr": 0.02,
+    "steps": 1986,
+    "failed": null,
+    "invalid_rate": 0.9473684210526315,
+    "clamp_rate": 0.0,
+    "train_seconds": 425.0792238298818,
+    "probe_seconds": 9.232236624018697,
+    "evaluation_seconds": 0.0,
+    "snapshot_seconds": 0.0,
+    "probes": 38,
+    "fallbacks": 36,
+    "clamps": 0,
+    "probe_passes": 38,
+    "guard_forwards": 0
+  },
+  "mechanism": null,
+  "probe_over_train": 0.021718861112142874,
+  "elapsed_seconds": 439.4168728099976,
+  "work_seconds": 434.92191740882845,
+  "off_budget_seconds": 2.6405053970011068,
+  "reporting_flops": 34266080608256,
+  "peak_cuda_allocated_bytes": 5969873408
+}

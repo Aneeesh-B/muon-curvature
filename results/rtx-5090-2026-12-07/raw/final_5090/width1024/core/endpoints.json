@@ -1,0 +1,758 @@
+[
+  {
+    "seed": 3,
+    "arm": "fixed_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2751335497728000,
+    "steps": 500,
+    "reporting": {
+      "loss": 1.7373846439721947,
+      "accuracy": 0.48491503456221197,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "fixed_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502670995456000,
+    "steps": 1000,
+    "reporting": {
+      "loss": 1.6950898813212523,
+      "accuracy": 0.49143145161290325,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "fixed_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11005341990912000,
+    "steps": 2000,
+    "reporting": {
+      "loss": 2.0657765706013973,
+      "accuracy": 0.39256912442396313,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "same_batch_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2749984491438080,
+    "steps": 497,
+    "reporting": {
+      "loss": 1.7596980668432702,
+      "accuracy": 0.4756264400921659,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "same_batch_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5498255563554816,
+    "steps": 993,
+    "reporting": {
+      "loss": 1.723059372418487,
+      "accuracy": 0.480738767281106,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "same_batch_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000300378783744,
+    "steps": 1986,
+    "reporting": {
+      "loss": 2.0682290336503413,
+      "accuracy": 0.3908050115207373,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "independent_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2748633485148160,
+    "steps": 494,
+    "reporting": {
+      "loss": 1.6082151556893978,
+      "accuracy": 0.5209533410138248,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "independent_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5499342802649088,
+    "steps": 987,
+    "reporting": {
+      "loss": 1.497806548522914,
+      "accuracy": 0.550511232718894,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "independent_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000761437650944,
+    "steps": 1973,
+    "reporting": {
+      "loss": 1.6080796432934599,
+      "accuracy": 0.5220694124423964,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "muon_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 1.7470620645356068,
+      "accuracy": 0.48340293778801846,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "muon_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.577290106478924,
+      "accuracy": 0.5294138824884793,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "muon_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.826420780151121,
+      "accuracy": 0.45359302995391704,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adamw_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750642509840384,
+    "steps": 985,
+    "reporting": {
+      "loss": 2.721394661934145,
+      "accuracy": 0.23405097926267282,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adamw_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502035083657216,
+    "steps": 1973,
+    "reporting": {
+      "loss": 1.5855906311817434,
+      "accuracy": 0.5263176843317973,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adamw_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004820231290880,
+    "steps": 3945,
+    "reporting": {
+      "loss": 1.4939674369750484,
+      "accuracy": 0.5586477534562212,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adago_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 2.014703575916554,
+      "accuracy": 0.40351382488479265,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adago_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.6977904699914466,
+      "accuracy": 0.4946716589861751,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 3,
+    "arm": "adago_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.5094590439774473,
+      "accuracy": 0.5493231566820277,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "fixed_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2751335497728000,
+    "steps": 500,
+    "reporting": {
+      "loss": 1.7155704003874608,
+      "accuracy": 0.49107142857142855,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "fixed_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502670995456000,
+    "steps": 1000,
+    "reporting": {
+      "loss": 1.731433990913602,
+      "accuracy": 0.48048675115207373,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "fixed_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11005341990912000,
+    "steps": 2000,
+    "reporting": {
+      "loss": 2.0972306052660614,
+      "accuracy": 0.3819844470046083,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "same_batch_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2749984491438080,
+    "steps": 497,
+    "reporting": {
+      "loss": 1.7793050037551037,
+      "accuracy": 0.47224222350230416,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "same_batch_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5498255563554816,
+    "steps": 993,
+    "reporting": {
+      "loss": 1.8209266992208595,
+      "accuracy": 0.45848934331797236,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "same_batch_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000300378783744,
+    "steps": 1986,
+    "reporting": {
+      "loss": 2.128008105238462,
+      "accuracy": 0.3805443548387097,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "independent_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2748633485148160,
+    "steps": 494,
+    "reporting": {
+      "loss": 1.6933338916796143,
+      "accuracy": 0.4935555875576037,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "independent_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5499342802649088,
+    "steps": 987,
+    "reporting": {
+      "loss": 1.632437740602801,
+      "accuracy": 0.5131408410138248,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "independent_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000761437650944,
+    "steps": 1973,
+    "reporting": {
+      "loss": 1.8681982563387962,
+      "accuracy": 0.4461045506912442,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "muon_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 1.7532928803000032,
+      "accuracy": 0.4785426267281106,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "muon_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.6827817737781507,
+      "accuracy": 0.4925835253456221,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "muon_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.781782886949003,
+      "accuracy": 0.46975806451612906,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adamw_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750642509840384,
+    "steps": 985,
+    "reporting": {
+      "loss": 2.5994440366595573,
+      "accuracy": 0.24787586405529954,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adamw_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502035083657216,
+    "steps": 1973,
+    "reporting": {
+      "loss": 1.5914490096580047,
+      "accuracy": 0.5237615207373272,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adamw_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004820231290880,
+    "steps": 3945,
+    "reporting": {
+      "loss": 1.4651710833272626,
+      "accuracy": 0.5609158986175116,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adago_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 1.993773254381347,
+      "accuracy": 0.40610599078341014,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adago_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.6974799369337372,
+      "accuracy": 0.4892713133640553,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 4,
+    "arm": "adago_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.5151267265943889,
+      "accuracy": 0.5498991935483871,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "fixed_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2751335497728000,
+    "steps": 500,
+    "reporting": {
+      "loss": 1.735148794090693,
+      "accuracy": 0.4810987903225806,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "fixed_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502670995456000,
+    "steps": 1000,
+    "reporting": {
+      "loss": 1.7236756025920814,
+      "accuracy": 0.4848070276497696,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "fixed_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11005341990912000,
+    "steps": 2000,
+    "reporting": {
+      "loss": 2.097614147146726,
+      "accuracy": 0.38277649769585254,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "same_batch_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2749984491438080,
+    "steps": 497,
+    "reporting": {
+      "loss": 2.262397805666594,
+      "accuracy": 0.33392137096774194,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "same_batch_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5498255563554816,
+    "steps": 993,
+    "reporting": {
+      "loss": 2.2908307352373676,
+      "accuracy": 0.33046514976958524,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "same_batch_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000300378783744,
+    "steps": 1986,
+    "reporting": {
+      "loss": 2.3467015956404023,
+      "accuracy": 0.32276065668202764,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "independent_muon",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2748633485148160,
+    "steps": 494,
+    "reporting": {
+      "loss": 1.657502188660582,
+      "accuracy": 0.5040682603686636,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "independent_muon",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5499342802649088,
+    "steps": 987,
+    "reporting": {
+      "loss": 1.5700161676802393,
+      "accuracy": 0.5330861175115207,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "independent_muon",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11000761437650944,
+    "steps": 1973,
+    "reporting": {
+      "loss": 2.6279934946842456,
+      "accuracy": 0.2519801267281106,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "muon_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 1.6749016052017565,
+      "accuracy": 0.49744383640552997,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "muon_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.5886865964133619,
+      "accuracy": 0.5252016129032258,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "muon_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.8342585942712248,
+      "accuracy": 0.4557891705069124,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adamw_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750642509840384,
+    "steps": 985,
+    "reporting": {
+      "loss": 2.698346375320364,
+      "accuracy": 0.24308755760368664,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adamw_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5502035083657216,
+    "steps": 1973,
+    "reporting": {
+      "loss": 1.591845549746043,
+      "accuracy": 0.5242295506912442,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adamw_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004820231290880,
+    "steps": 3945,
+    "reporting": {
+      "loss": 1.4638636579161965,
+      "accuracy": 0.5659922235023042,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adago_search",
+    "cap": "low",
+    "eligible": true,
+    "failure": null,
+    "flops": 2750146730524672,
+    "steps": 340,
+    "reporting": {
+      "loss": 1.9635476692480975,
+      "accuracy": 0.4185267857142857,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adago_search",
+    "cap": "middle",
+    "eligible": true,
+    "failure": null,
+    "flops": 5501482228252672,
+    "steps": 680,
+    "reporting": {
+      "loss": 1.6778219800940306,
+      "accuracy": 0.5008640552995391,
+      "tokens": 27776
+    }
+  },
+  {
+    "seed": 5,
+    "arm": "adago_search",
+    "cap": "high",
+    "eligible": true,
+    "failure": null,
+    "flops": 11004153223708672,
+    "steps": 1360,
+    "reporting": {
+      "loss": 1.5094865357271536,
+      "accuracy": 0.5501872119815668,
+      "tokens": 27776
+    }
+  }
+]
