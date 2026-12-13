@@ -1,0 +1,92 @@
+{
+  "kind": "trajectory",
+  "arm": "fixed_muon",
+  "mode": "fixed",
+  "seed": 5,
+  "points": [
+    {
+      "cap": "low",
+      "cap_flops": 112540123136000,
+      "flops": 112540123136000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 500,
+      "training_characters": 1024000,
+      "lr": 0.01,
+      "reporting": {
+        "loss": 1.659878557728183,
+        "accuracy": 0.5021961405529954,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_low.pt",
+      "work_seconds": 9.902681458003144,
+      "elapsed_seconds": 10.075785360000054
+    },
+    {
+      "cap": "middle",
+      "cap_flops": 225080246272000,
+      "flops": 225080246272000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 1000,
+      "training_characters": 2048000,
+      "lr": 0.01,
+      "reporting": {
+        "loss": 1.5372384347124584,
+        "accuracy": 0.5365783410138248,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_middle.pt",
+      "work_seconds": 19.843717462007362,
+      "elapsed_seconds": 20.139587264000056
+    },
+    {
+      "cap": "high",
+      "cap_flops": 450160492544000,
+      "flops": 450160492544000,
+      "unused_flops": 0,
+      "eligible": true,
+      "selected_trajectory_steps": 2000,
+      "training_characters": 4096000,
+      "lr": 0.01,
+      "reporting": {
+        "loss": 1.4785177674711025,
+        "accuracy": 0.5567036290322581,
+        "tokens": 27776
+      },
+      "failed": null,
+      "weights": "weights_high.pt",
+      "work_seconds": 39.725138297006424,
+      "elapsed_seconds": 40.20409878999999
+    }
+  ],
+  "isolation": null,
+  "trial": {
+    "id": 0,
+    "mode": "fixed",
+    "initial_lr": 0.01,
+    "final_lr": 0.01,
+    "steps": 2000,
+    "failed": null,
+    "invalid_rate": null,
+    "clamp_rate": null,
+    "train_seconds": 39.574414861999685,
+    "probe_seconds": 0.0,
+    "evaluation_seconds": 0.0,
+    "snapshot_seconds": 0.0,
+    "probes": 0,
+    "fallbacks": 0,
+    "clamps": 0,
+    "probe_passes": 0,
+    "guard_forwards": 0
+  },
+  "mechanism": null,
+  "probe_over_train": 0.0,
+  "elapsed_seconds": 40.20416242200008,
+  "work_seconds": 39.725138297006424,
+  "off_budget_seconds": 0.19972624100000758,
+  "reporting_flops": 1686836035584,
+  "peak_cuda_allocated_bytes": 414664704
+}
